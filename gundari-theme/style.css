@@ -478,6 +478,13 @@ ul {
   color: var(--color-accent);
 }
 
+.btn-flyer {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.6rem 1.5rem;
+  font-size: 0.7rem;
+}
+
 .btn-full {
   display: block;
   width: 100%;

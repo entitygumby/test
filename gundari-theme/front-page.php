@@ -160,26 +160,31 @@ get_header();
             'name'  => 'Elevation A',
             'desc'  => 'Contemporary facade with clean lines and modern render finishes',
             'image' => 'house-1.jpg',
+            'flyer' => 'lot-flyer',
           ),
           array(
             'name'  => 'Elevation B',
             'desc'  => 'Striking double-storey design with feature cladding and landscaped frontage',
             'image' => 'house-2.jpg',
+            'flyer' => '',
           ),
           array(
             'name'  => 'Elevation C',
             'desc'  => 'Elegant proportions with premium brick and render combination',
             'image' => 'house-3.jpg',
+            'flyer' => '',
           ),
           array(
             'name'  => 'Elevation D',
             'desc'  => 'Grand facade with integrated garage and statement entry portico',
             'image' => 'house-4.jpg',
+            'flyer' => '',
           ),
           array(
             'name'  => 'Elevation E',
             'desc'  => 'Modern architectural lines with textured feature walls and pitched roofline',
             'image' => 'house-5.jpg',
+            'flyer' => '',
           ),
         );
 
@@ -199,6 +204,9 @@ get_header();
               <li><strong>2</strong> <?php esc_html_e( 'Bathrooms', 'gundari' ); ?></li>
               <li><strong>1</strong> <?php esc_html_e( 'Car Space', 'gundari' ); ?></li>
             </ul>
+            <?php if ( ! empty( $elevation['flyer'] ) ) : ?>
+            <a href="<?php echo esc_url( home_url( '/' . $elevation['flyer'] . '/' ) ); ?>" class="btn btn-outline btn-flyer" target="_blank"><?php esc_html_e( 'View Lot Flyer', 'gundari' ); ?></a>
+            <?php endif; ?>
           </div>
         </div>
         <?php endforeach; ?>
