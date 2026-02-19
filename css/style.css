@@ -11,22 +11,22 @@
 }
 
 :root {
-  --color-bg: #0a0f0a;
-  --color-bg-alt: #0f1610;
-  --color-bg-card: #141e16;
-  --color-bg-card-hover: #1a2a1e;
-  --color-surface: #1a2a1e;
-  --color-border: rgba(74, 124, 89, 0.2);
-  --color-border-light: rgba(74, 124, 89, 0.1);
-  --color-accent: #4a7c59;
-  --color-accent-light: #5e9970;
-  --color-accent-glow: rgba(74, 124, 89, 0.15);
-  --color-gold: #c4a35a;
-  --color-gold-light: #d4b76a;
-  --color-text: #e8e6e1;
-  --color-text-muted: #9a9790;
-  --color-text-dim: #6b6860;
-  --color-white: #f5f4f0;
+  --color-bg: #f8f7f4;
+  --color-bg-alt: #f0eeea;
+  --color-bg-card: #ffffff;
+  --color-bg-card-hover: #f5f4f1;
+  --color-surface: #ffffff;
+  --color-border: rgba(74, 124, 89, 0.25);
+  --color-border-light: rgba(0, 0, 0, 0.08);
+  --color-accent: #3d6b4a;
+  --color-accent-light: #4a7c59;
+  --color-accent-glow: rgba(74, 124, 89, 0.1);
+  --color-gold: #a0863a;
+  --color-gold-light: #b89844;
+  --color-text: #2c2c2a;
+  --color-text-muted: #5e5d58;
+  --color-text-dim: #8a8880;
+  --color-white: #1a1a18;
 
   --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -86,7 +86,7 @@ ul {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: var(--color-bg);
+  background: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -139,11 +139,12 @@ ul {
 }
 
 .nav.scrolled {
-  background: rgba(10, 15, 10, 0.92);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   padding: 1rem 0;
   border-bottom: 1px solid var(--color-border-light);
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.06);
 }
 
 .nav-inner {
@@ -226,7 +227,7 @@ ul {
 
 .nav-cta:hover {
   background: var(--color-accent) !important;
-  color: var(--color-bg) !important;
+  color: #ffffff !important;
 }
 
 .nav-toggle {
@@ -242,7 +243,7 @@ ul {
 .nav-toggle span {
   display: block;
   width: 24px;
-  height: 1px;
+  height: 2px;
   background: var(--color-text);
   transition: all var(--transition-base);
 }
@@ -273,16 +274,16 @@ ul {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at 30% 20%, rgba(74, 124, 89, 0.08) 0%, transparent 60%),
-    radial-gradient(ellipse at 70% 80%, rgba(74, 124, 89, 0.05) 0%, transparent 60%),
-    linear-gradient(180deg, var(--color-bg) 0%, #0d140d 50%, var(--color-bg) 100%);
+    radial-gradient(ellipse at 30% 20%, rgba(74, 124, 89, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse at 70% 80%, rgba(74, 124, 89, 0.04) 0%, transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, #f4f3f0 50%, var(--color-bg) 100%);
 }
 
 .hero-gradient {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, transparent 0%, rgba(10, 15, 10, 0.3) 100%);
+    linear-gradient(180deg, transparent 0%, rgba(248, 247, 244, 0.3) 100%);
 }
 
 .hero-content {
@@ -408,6 +409,16 @@ ul {
   animation: scrollLine 2s ease-in-out infinite;
 }
 
+/* Hero background image */
+.hero-bg-image {
+  position: absolute;
+  inset: 0;
+  background-image: url('../images/house-3.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.08;
+}
+
 @keyframes scrollLine {
   0% { transform: scaleY(0); transform-origin: top; }
   50% { transform: scaleY(1); transform-origin: top; }
@@ -431,7 +442,7 @@ ul {
 
 .btn-primary {
   background: var(--color-accent);
-  color: var(--color-bg);
+  color: #ffffff;
 }
 
 .btn-primary:hover {
@@ -571,6 +582,12 @@ ul {
   overflow: hidden;
 }
 
+.image-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .image-placeholder svg {
   width: 100%;
   height: auto;
@@ -640,7 +657,7 @@ ul {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at 50% 0%, rgba(74, 124, 89, 0.06) 0%, transparent 70%);
+    radial-gradient(ellipse at 50% 0%, rgba(74, 124, 89, 0.05) 0%, transparent 70%);
   pointer-events: none;
 }
 
@@ -655,6 +672,7 @@ ul {
   padding: 2.5rem 2rem;
   background: var(--color-bg-card);
   border: 1px solid var(--color-border-light);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
   transition: all var(--transition-base);
   position: relative;
 }
@@ -675,6 +693,7 @@ ul {
   background: var(--color-bg-card-hover);
   border-color: var(--color-border);
   transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 }
 
 .location-card:hover::before {
@@ -743,6 +762,7 @@ ul {
   flex-shrink: 0;
   background: var(--color-bg-card);
   border: 1px solid var(--color-border-light);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
   overflow: hidden;
   transition: all var(--transition-base);
 }
@@ -750,6 +770,7 @@ ul {
 .design-card:hover {
   border-color: var(--color-border);
   transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 }
 
 .design-card-image {
@@ -858,6 +879,7 @@ ul {
   padding: 2.5rem 2rem;
   background: var(--color-bg-card);
   border: 1px solid var(--color-border-light);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
   transition: all var(--transition-base);
   position: relative;
 }
@@ -865,11 +887,12 @@ ul {
 .package-card:hover {
   border-color: var(--color-border);
   transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 }
 
 .package-featured {
   border-color: var(--color-accent);
-  background: linear-gradient(180deg, rgba(74, 124, 89, 0.08) 0%, var(--color-bg-card) 100%);
+  background: linear-gradient(180deg, rgba(74, 124, 89, 0.06) 0%, var(--color-bg-card) 100%);
 }
 
 .package-badge {
@@ -879,7 +902,7 @@ ul {
   transform: translateX(-50%) translateY(-50%);
   padding: 0.35rem 1.25rem;
   background: var(--color-accent);
-  color: var(--color-bg);
+  color: #ffffff;
   font-size: 0.65rem;
   font-weight: 600;
   letter-spacing: 0.15em;
@@ -980,6 +1003,7 @@ ul {
 .register-form {
   background: var(--color-bg-card);
   border: 1px solid var(--color-border-light);
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.05);
   padding: 2.5rem;
 }
 
@@ -1008,8 +1032,8 @@ ul {
 .form-group textarea {
   width: 100%;
   padding: 0.8rem 1rem;
-  background: var(--color-bg);
-  border: 1px solid var(--color-border);
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border-light);
   color: var(--color-text);
   font-family: var(--font-sans);
   font-size: 0.9rem;
@@ -1252,7 +1276,7 @@ ul {
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(10, 15, 10, 0.98);
+    background: rgba(255, 255, 255, 0.98);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     flex-direction: column;
